@@ -1,0 +1,21 @@
+name: Напоминания о дедлайнах
+
+on:
+  schedule:
+    # каждые 30 минут (GitHub может задерживать запуск на 5–15 минут — это нормально)
+    - cron: '*/30 * * * *'
+  workflow_dispatch: {}   # кнопка «Run workflow» для ручной проверки
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Проверить дедлайны и написать в Telegram
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: node tools/telegram-check.mjs

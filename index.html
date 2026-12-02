@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#080c18" />
+<meta name="description" content="Трекер подготовки к ЕГЭ: дедлайны, графики успеваемости и напоминания о просрочках в Telegram" />
+<title>ЕГЭ-трекер · подготовка под контролем</title>
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="app" id="app">
+  <!-- сайдбар -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand__mark">ЕГЭ</div>
+      <div>
+        <div class="brand__title">ЕГЭ-трекер</div>
+        <div class="brand__sub" id="brandSub">3 предмета · июнь 2027</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav__item" data-view="overview" data-nav="overview">
+        <span class="nav__icon" data-icon="grid"></span> Обзор
+      </button>
+      <button class="nav__item" data-view="deadlines" data-nav="deadlines">
+        <span class="nav__icon" data-icon="list"></span> Дедлайны
+        <span class="nav__badge" id="navOverdue" hidden>0</span>
+      </button>
+      <button class="nav__item" data-view="checklists" data-nav="checklists">
+        <span class="nav__icon" data-icon="checklist"></span> Чек-листы
+        <span class="nav__badge nav__badge--muted" id="navCheck" hidden>0/0</span>
+      </button>
+      <button class="nav__item" data-view="stats" data-nav="stats">
+        <span class="nav__icon" data-icon="chart"></span> Статистика
+      </button>
+      <button class="nav__item" data-view="import" data-nav="import">
+        <span class="nav__icon" data-icon="download"></span> Материалы школы
+      </button>
+      <button class="nav__item" data-view="settings" data-nav="settings">
+        <span class="nav__icon" data-icon="gear"></span> Настройки
+      </button>
+    </nav>
+
+    <div class="sidebar__foot">
+      <div class="mini-countdown">
+        <div class="mini-countdown__num" id="sideDays">—</div>
+        <div class="mini-countdown__label">дней до экзамена</div>
+      </div>
+      <div class="tg-state"><span class="dot" id="tgDot"></span><span id="tgStateText">Telegram не подключён</span></div>
+      <div class="tg-state" style="opacity:.75"><span id="storageState">данные в этом браузере</span></div>
+    </div>
+  </aside>
+
+  <!-- контент -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar__title" id="viewTitle">Обзор</div>
+        <div class="topbar__sub" id="viewSub">—</div>
+      </div>
+      <div class="topbar__spacer"></div>
+      <div id="topbarPills" class="row" style="gap:8px"></div>
+      <button class="btn btn--primary" data-action="new-topic"><span data-icon="plus"></span> Тема</button>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div id="modalRoot"></div>
+
+<script src="./seed-data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
